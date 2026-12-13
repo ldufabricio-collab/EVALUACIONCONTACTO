@@ -1,0 +1,14 @@
+flowchart TD
+    inicio(["Inicio"]) --> menu["Mostrar bienvenida, menú<br/>y usuario activo"]
+    menu --> leer[/"Leer la opción escrita"/]
+    leer --> salir{"¿Opción = 0?"}
+    salir -- Sí --> fin(["Despedida y fin"])
+    salir -- No --> valida{"¿Opción válida?"}
+    valida -- No --> aviso1["Mostrar 'Opción no válida'"]
+    aviso1 --> menu
+    valida -- Sí --> accion["Ejecutar la acción elegida (1 a 9)"]
+    accion --> error{"¿Hubo error de<br/>validación o de archivo?"}
+    error -- Sí --> aviso2["Mostrar un aviso claro<br/>sin cerrar el programa"]
+    error -- No --> menu
+    aviso2 --> menu
+    leer -. "fin de entrada o Ctrl+C" .-> fin

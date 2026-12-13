@@ -1,0 +1,17 @@
+flowchart LR
+    A[("Usuarios, registros y<br/>cuestionarios")] --> B["Elegir datos:<br/>reales, demostración o todos<br/>(filter)"]
+    B --> C["Agrupar por perfil<br/>(groupby)"]
+    B --> F["Último cuestionario<br/>de cada persona"]
+    C --> D["Promedio diario por categoría<br/>y uso nocturno (reduce)"]
+    C --> E["Índice y semáforo por<br/>día-persona (map)"]
+    F --> G["Puntajes: beneficio,<br/>control y global"]
+    D --> H["Comparar perfiles:<br/>similitudes y diferencias"]
+    D --> I["Medidas por persona:<br/>nocturno, ocio, índice"]
+    G --> I
+    I --> J["Correlaciones de Pearson"]
+    G --> K["Cuadrante de percepción"]
+    H --> L["Redactar hallazgos<br/>y advertencias"]
+    E --> L
+    J --> L
+    K --> L
+    L --> M["Reporte grupal<br/>(consola o archivo)"]

@@ -1,0 +1,20 @@
+flowchart TB
+    persona(["Persona usuaria<br/>(consola)"])
+
+    P["<b>1. Capa de presentación</b><br/>main.py · interfaz_cli.py · reportes.py · recorrido.py<br/>Menú, entradas validadas, tablas y barras de texto"]
+    L["<b>2. Capa de lógica de negocio</b><br/>servicios.py · grupal.py<br/>Validaciones, semáforo, recomendaciones,<br/>patrones, diferencias y similitudes del grupo"]
+    F["<b>3. Núcleo funcional (funciones puras)</b><br/>analisis.py<br/>map · filter · reduce · compose · recursión,<br/>índice de bienestar y estadística"]
+    D["<b>4. Dominio y configuración</b><br/>modelos.py · reglas.py<br/>Clases inmutables, límites y umbrales"]
+    A["<b>5. Capa de datos</b><br/>repositorio.py · datos_demo.py<br/>Lectura y escritura JSON, datos simulados"]
+    J[("datos/bienestar.json")]
+
+    persona <-->|"escribe y lee"| P
+    P -->|"pide resultados"| L
+    L -->|"calcula con"| F
+    F -->|"usa"| D
+    P -->|"guarda y consulta"| A
+    A -->|"construye"| D
+    A <-->|"archivo"| J
+
+    classDef capa fill:#eef6ff,stroke:#2b6cb0,color:#1a202c,text-align:left
+    class P,L,F,D,A capa

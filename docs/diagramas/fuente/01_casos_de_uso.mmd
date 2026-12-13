@@ -1,0 +1,32 @@
+flowchart LR
+    persona["Persona usuaria"]:::actor
+    analista["Analista del grupo<br/>(equipo o docente)"]:::actor
+
+    subgraph sistema["Sistema Bienestar Digital"]
+        direction TB
+        cu1(["Crear o elegir usuario"])
+        cu2(["Registrar uso tecnológico del día"])
+        cu3(["Ver semáforo, semana y racha"])
+        cu4(["Responder cuestionario de percepción"])
+        cu5(["Recibir recomendaciones personalizadas"])
+        cu6(["Cargar datos de demostración"])
+        cu7(["Analizar el grupo: patrones,<br/>diferencias y similitudes"])
+        cu8(["Exportar reportes (TXT y CSV)"])
+        val(["Validar datos ingresados"])
+    end
+
+    persona --- cu1
+    persona --- cu2
+    persona --- cu3
+    persona --- cu4
+    persona --- cu5
+    persona --- cu8
+    analista --- cu6
+    analista --- cu7
+    analista --- cu8
+
+    cu1 -.->|incluye| val
+    cu2 -.->|incluye| val
+    cu4 -.->|incluye| val
+
+    classDef actor fill:#fff4d6,stroke:#b7791f,color:#333,stroke-width:2px

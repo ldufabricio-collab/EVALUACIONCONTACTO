@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Inicio: opción 2"]) --> B["Elegir o crear usuario<br/>(si no hay uno activo)"]
+    B --> C[/"Pedir la fecha (Enter = hoy)"/]
+    C --> D{"¿Fecha válida?"}
+    D -- No --> Z(["Volver al menú<br/>(con un aviso)"])
+    D -- Sí --> E{"¿Ya hay<br/>registro?"}
+    E -- "Sí, y no reemplazar" --> Z
+    E -- "No, o sí reemplazar" --> F
+    F[/"CICLO por cada categoría:<br/>pedir minutos y minutos nocturnos"/] --> G["Validar (entero de 0 a 1440) y agregar<br/>a la lista si hay minutos"]
+    G --> H{"¿Faltan?"}
+    H -- Sí --> F
+    H -- No --> I{"¿Hay datos?"}
+    I -- No --> Z
+    I -- Sí --> J["Guardar en JSON, calcular índice y semáforo<br/>y mostrar recomendaciones"]
+    J --> Z

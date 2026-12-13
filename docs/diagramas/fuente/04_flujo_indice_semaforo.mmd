@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Inicio: registros de un día"]) --> B["Sumar los minutos por categoría (reduce)<br/>índice = 100"]
+    B --> C["CICLO: tomar la siguiente categoría<br/>y compararla con su límite diario"]
+    C --> D{"¿Excede?"}
+    D -- Sí --> E["Restar min(25, exceso relativo × 25)"]
+    D -- No --> F
+    E --> F{"¿Faltan?"}
+    F -- Sí --> C
+    F -- No --> G{"¿Noche > 30?"}
+    G -- Sí --> H["Restar min(25, exceso relativo × 25)<br/>por los minutos usados después de las 23:00"]
+    G -- No --> I
+    H --> I["Sumar bono productivo (hasta +10)<br/>y acotar el índice entre 0 y 100"]
+    I --> J{"¿≥ 75?"}
+    J -- Sí --> V(["VERDE"])
+    J -- No --> K{"¿≥ 50?"}
+    K -- Sí --> W(["AMARILLO"])
+    K -- No --> X(["ROJO"])
+
+    style V fill:#c6f6d5,stroke:#2f855a
+    style W fill:#fefcbf,stroke:#b7791f
+    style X fill:#fed7d7,stroke:#c53030

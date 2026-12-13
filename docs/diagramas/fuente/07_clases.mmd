@@ -1,0 +1,70 @@
+classDiagram
+    direction LR
+    class Usuario {
+        +str id
+        +str nombre
+        +str perfil
+        +int edad
+        +str origen
+    }
+    class RegistroUso {
+        +str usuario_id
+        +str fecha
+        +str categoria
+        +int minutos
+        +int nocturno_min
+    }
+    class RespuestaCuestionario {
+        +str usuario_id
+        +str fecha
+        +tuple respuestas
+    }
+    class Pregunta {
+        +str texto
+        +str dimension
+        +bool invertida
+    }
+    class ResumenDia {
+        +str fecha
+        +int total_min
+        +int nocturno_min
+        +float indice
+        +str semaforo
+    }
+    class RepositorioJSON {
+        +cargar()
+        +guardar()
+        +agregar_usuario()
+        +reemplazar_dia()
+        +agregar_cuestionario()
+        +registros_de()
+        +importar()
+    }
+    class AplicacionCLI {
+        +Usuario usuario
+        +ejecutar()
+        +accion_registrar_uso()
+        +accion_semaforo()
+        +accion_cuestionario()
+        +accion_analisis_grupal()
+        +accion_exportar()
+    }
+    class AnalisisGrupal {
+        +int n_usuarios
+        +dict promedios_por_perfil
+        +tuple similitudes
+        +tuple diferencias
+        +tuple correlaciones
+        +tuple hallazgos
+    }
+
+    Usuario "1" --> "*" RegistroUso : registra
+    Usuario "1" --> "*" RespuestaCuestionario : responde
+    RespuestaCuestionario ..> Pregunta : se puntúa con
+    RegistroUso ..> ResumenDia : se resume en
+    RepositorioJSON o-- Usuario
+    RepositorioJSON o-- RegistroUso
+    RepositorioJSON o-- RespuestaCuestionario
+    AplicacionCLI --> RepositorioJSON : usa
+    AplicacionCLI ..> ResumenDia : muestra
+    AplicacionCLI ..> AnalisisGrupal : muestra

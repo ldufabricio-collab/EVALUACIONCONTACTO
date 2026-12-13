@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor P as Persona
+    participant C as interfaz_cli
+    participant S as servicios
+    participant R as repositorio
+    participant A as analisis
+    participant T as reportes
+
+    P->>C: Elige la opción 2 (registrar uso)
+    C->>S: validar_fecha(texto, hoy)
+    S-->>C: fecha en formato ISO
+    loop Por cada categoría
+        C->>P: Pide minutos y minutos nocturnos
+        P-->>C: Respuestas
+        C->>S: crear_registro(...)
+        S-->>C: RegistroUso validado
+    end
+    C->>R: reemplazar_dia(usuario, fecha, registros)
+    R-->>C: Día guardado en el archivo JSON
+    C->>S: resumir_dia(registros, fecha)
+    S->>A: calcular_indice(registros)
+    A-->>S: índice de 0 a 100
+    S-->>C: ResumenDia con semáforo
+    C->>S: generar_recomendaciones(resumen)
+    S-->>C: Lista de consejos
+    C->>T: reporte_dia(usuario, resumen, consejos)
+    T-->>C: Líneas de texto
+    C-->>P: Muestra semáforo y recomendaciones
