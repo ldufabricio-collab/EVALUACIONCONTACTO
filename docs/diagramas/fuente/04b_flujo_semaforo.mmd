@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Índice calculado (0 a 100)"]) --> J{"¿≥ 75?"}
+    J -- Sí --> V(["VERDE"])
+    J -- No --> K{"¿≥ 50?"}
+    K -- Sí --> W(["AMARILLO"])
+    K -- No --> X(["ROJO"])
+
+    style V fill:#c6f6d5,stroke:#2f855a
+    style W fill:#fefcbf,stroke:#b7791f
+    style X fill:#fed7d7,stroke:#c53030

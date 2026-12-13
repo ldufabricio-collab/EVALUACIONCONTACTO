@@ -1,14 +1,16 @@
 # Diagramas del sistema
 
 Todos los diagramas están escritos en [Mermaid](https://mermaid.js.org/): **GitHub los dibuja directamente** en esta página.
-Cada uno también tiene su imagen PNG (para el documento y la presentación) y su código fuente en [`fuente/`](fuente).
+Cada uno también tiene su imagen PNG (usada en el documento y la presentación) y su código fuente en [`fuente/`](fuente).
 
 | Diagrama | Unidad | Imagen |
 |---|---|---|
 | [1. Diagrama de casos de uso](#1-diagrama-de-casos-de-uso) | Unidad 1 · Funcionalidad | [01_casos_de_uso.png](01_casos_de_uso.png) |
 | [2. Diagrama de flujo: menú principal](#2-diagrama-de-flujo-menú-principal) | Unidad 2 · Diagrama de flujo | [02_flujo_menu_principal.png](02_flujo_menu_principal.png) |
-| [3. Diagrama de flujo: registrar el uso del día](#3-diagrama-de-flujo-registrar-el-uso-del-día) | Unidad 2 y 3 · Condicionales y ciclos | [03_flujo_registrar_uso.png](03_flujo_registrar_uso.png) |
-| [4. Diagrama de flujo: índice de bienestar y semáforo](#4-diagrama-de-flujo-índice-de-bienestar-y-semáforo) | Unidad 3 · Estructuras lógicas y repetitivas | [04_flujo_indice_semaforo.png](04_flujo_indice_semaforo.png) |
+| [3a. Diagrama de flujo: registrar el uso del día (preparación)](#3a-diagrama-de-flujo-registrar-el-uso-del-día-preparación) | Unidad 2 y 3 · Condicionales | [03a_flujo_registro_preparacion.png](03a_flujo_registro_preparacion.png) |
+| [3b. Diagrama de flujo: registrar el uso del día (ciclo y guardado)](#3b-diagrama-de-flujo-registrar-el-uso-del-día-ciclo-y-guardado) | Unidad 2 y 3 · Ciclos | [03b_flujo_registro_ciclo.png](03b_flujo_registro_ciclo.png) |
+| [4a. Diagrama de flujo: cálculo del índice de bienestar](#4a-diagrama-de-flujo-cálculo-del-índice-de-bienestar) | Unidad 3 · Estructuras lógicas y repetitivas | [04a_flujo_indice.png](04a_flujo_indice.png) |
+| [4b. Diagrama de flujo: clasificación del semáforo](#4b-diagrama-de-flujo-clasificación-del-semáforo) | Unidad 3 · Estructuras lógicas | [04b_flujo_semaforo.png](04b_flujo_semaforo.png) |
 | [5. Diagrama de flujo: análisis grupal](#5-diagrama-de-flujo-análisis-grupal) | Unidad 4 · Programación funcional | [05_flujo_analisis_grupal.png](05_flujo_analisis_grupal.png) |
 | [6. Arquitectura del sistema](#6-arquitectura-del-sistema) | Unidad 1 · Arquitectura de software | [06_arquitectura.png](06_arquitectura.png) |
 | [7. Diagrama de clases](#7-diagrama-de-clases) | Diseño de datos | [07_clases.png](07_clases.png) |
@@ -82,37 +84,51 @@ flowchart TD
 
 Imagen: [`02_flujo_menu_principal.png`](02_flujo_menu_principal.png)
 
-## 3. Diagrama de flujo: registrar el uso del día
+## 3a. Diagrama de flujo: registrar el uso del día (preparación)
 
-*Unidad 2 y 3 · Condicionales y ciclos*
+*Unidad 2 y 3 · Condicionales*
 
-Muestra las decisiones (fecha válida, registro existente, minutos en cero) y el **ciclo** que recorre las seis categorías de uso.
+Antes de pedir los minutos se verifica el usuario, la fecha (válida y no futura) y si ya existe un registro de ese día.
 
 ```mermaid
 flowchart TD
-    A(["Inicio: opción 2"]) --> B["Elegir o crear usuario<br/>(si no hay uno activo)"]
+    A(["Inicio: opción 2<br/>Registrar uso del día"]) --> B["Elegir o crear usuario<br/>(si no hay uno activo)"]
     B --> C[/"Pedir la fecha (Enter = hoy)"/]
     C --> D{"¿Fecha válida?"}
     D -- No --> Z(["Volver al menú<br/>(con un aviso)"])
     D -- Sí --> E{"¿Ya hay<br/>registro?"}
     E -- "Sí, y no reemplazar" --> Z
-    E -- "No, o sí reemplazar" --> F
-    F[/"CICLO por cada categoría:<br/>pedir minutos y minutos nocturnos"/] --> G["Validar (entero de 0 a 1440) y agregar<br/>a la lista si hay minutos"]
-    G --> H{"¿Faltan?"}
-    H -- Sí --> F
-    H -- No --> I{"¿Hay datos?"}
-    I -- No --> Z
-    I -- Sí --> J["Guardar en JSON, calcular índice y semáforo<br/>y mostrar recomendaciones"]
-    J --> Z
+    E -- "No, o sí reemplazar" --> F(["Continúa en el ciclo<br/>por categorías (diagrama 3b)"])
 ```
 
-Imagen: [`03_flujo_registrar_uso.png`](03_flujo_registrar_uso.png)
+Imagen: [`03a_flujo_registro_preparacion.png`](03a_flujo_registro_preparacion.png)
 
-## 4. Diagrama de flujo: índice de bienestar y semáforo
+## 3b. Diagrama de flujo: registrar el uso del día (ciclo y guardado)
+
+*Unidad 2 y 3 · Ciclos*
+
+El **ciclo** recorre las seis categorías de uso. Al terminar se guarda el día, se calcula el semáforo y se muestran las recomendaciones.
+
+```mermaid
+flowchart TD
+    F(["Viene del diagrama 3a"]) --> G[/"CICLO por cada categoría:<br/>pedir minutos y minutos nocturnos"/]
+    G --> H["Validar (entero de 0 a 1440) y agregar<br/>a la lista si hay minutos"]
+    H --> I{"¿Faltan?"}
+    I -- Sí --> G
+    I -- No --> J{"¿Hay datos?"}
+    J -- No --> Z(["Volver al menú<br/>(nada que guardar)"])
+    J -- Sí --> K["Guardar el día en el repositorio JSON"]
+    K --> L["Calcular índice y semáforo<br/>y mostrar recomendaciones"]
+    L --> Z
+```
+
+Imagen: [`03b_flujo_registro_ciclo.png`](03b_flujo_registro_ciclo.png)
+
+## 4a. Diagrama de flujo: cálculo del índice de bienestar
 
 *Unidad 3 · Estructuras lógicas y repetitivas*
 
-Explica cómo se calcula el índice de 0 a 100 (penalizaciones por exceso y por uso nocturno, bono por uso productivo) y cómo se clasifica en verde, amarillo o rojo.
+Parte de 100 puntos y resta penalizaciones por exceder los límites de cada categoría y por el uso nocturno; suma un bono por uso productivo.
 
 ```mermaid
 flowchart TD
@@ -127,7 +143,20 @@ flowchart TD
     G -- Sí --> H["Restar min(25, exceso relativo × 25)<br/>por los minutos usados después de las 23:00"]
     G -- No --> I
     H --> I["Sumar bono productivo (hasta +10)<br/>y acotar el índice entre 0 y 100"]
-    I --> J{"¿≥ 75?"}
+    I --> Z(["Índice calculado (0 a 100)<br/>pasa al diagrama 4b"])
+```
+
+Imagen: [`04a_flujo_indice.png`](04a_flujo_indice.png)
+
+## 4b. Diagrama de flujo: clasificación del semáforo
+
+*Unidad 3 · Estructuras lógicas*
+
+Dos decisiones encadenadas clasifican el índice en verde (75 o más), amarillo (50 a 74) o rojo (menos de 50).
+
+```mermaid
+flowchart TD
+    A(["Índice calculado (0 a 100)"]) --> J{"¿≥ 75?"}
     J -- Sí --> V(["VERDE"])
     J -- No --> K{"¿≥ 50?"}
     K -- Sí --> W(["AMARILLO"])
@@ -138,7 +167,7 @@ flowchart TD
     style X fill:#fed7d7,stroke:#c53030
 ```
 
-Imagen: [`04_flujo_indice_semaforo.png`](04_flujo_indice_semaforo.png)
+Imagen: [`04b_flujo_semaforo.png`](04b_flujo_semaforo.png)
 
 ## 5. Diagrama de flujo: análisis grupal
 
@@ -147,7 +176,7 @@ Imagen: [`04_flujo_indice_semaforo.png`](04_flujo_indice_semaforo.png)
 Es una **tubería de transformaciones**: filtrar, agrupar, promediar y combinar resultados para encontrar patrones, diferencias y similitudes entre perfiles.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[("Usuarios, registros y<br/>cuestionarios")] --> B["Elegir datos:<br/>reales, demostración o todos<br/>(filter)"]
     B --> C["Agrupar por perfil<br/>(groupby)"]
     B --> F["Último cuestionario<br/>de cada persona"]

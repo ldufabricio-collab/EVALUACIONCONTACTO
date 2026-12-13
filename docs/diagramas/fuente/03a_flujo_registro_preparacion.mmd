@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Inicio: opción 2<br/>Registrar uso del día"]) --> B["Elegir o crear usuario<br/>(si no hay uno activo)"]
+    B --> C[/"Pedir la fecha (Enter = hoy)"/]
+    C --> D{"¿Fecha válida?"}
+    D -- No --> Z(["Volver al menú<br/>(con un aviso)"])
+    D -- Sí --> E{"¿Ya hay<br/>registro?"}
+    E -- "Sí, y no reemplazar" --> Z
+    E -- "No, o sí reemplazar" --> F(["Continúa en el ciclo<br/>por categorías (diagrama 3b)"])

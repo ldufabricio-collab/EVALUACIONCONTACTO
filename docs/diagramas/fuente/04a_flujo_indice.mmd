@@ -10,12 +10,4 @@ flowchart TD
     G -- Sí --> H["Restar min(25, exceso relativo × 25)<br/>por los minutos usados después de las 23:00"]
     G -- No --> I
     H --> I["Sumar bono productivo (hasta +10)<br/>y acotar el índice entre 0 y 100"]
-    I --> J{"¿≥ 75?"}
-    J -- Sí --> V(["VERDE"])
-    J -- No --> K{"¿≥ 50?"}
-    K -- Sí --> W(["AMARILLO"])
-    K -- No --> X(["ROJO"])
-
-    style V fill:#c6f6d5,stroke:#2f855a
-    style W fill:#fefcbf,stroke:#b7791f
-    style X fill:#fed7d7,stroke:#c53030
+    I --> Z(["Índice calculado (0 a 100)<br/>pasa al diagrama 4b"])
