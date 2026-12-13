@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Datos personales y reportes generados al usar el programa
+datos/bienestar.json
+datos/*.tmp
+reportes/
+reportes_prueba/
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
