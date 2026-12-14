@@ -5,7 +5,10 @@
 | | |
 |---|---|
 | **Nombre del proyecto** | Bienestar Digital: registro y análisis del uso de la tecnología |
-| **Integrantes** | _[Nombre completo del integrante 1]_<br>_[Nombre completo del integrante 2]_<br>_[Nombre completo del integrante 3]_ |
+| **Integrante** | Pablo Benavides |
+| **Asignatura** | Lógica de Programación |
+| **Docente** | Msc. Lilian Aman |
+| **Institución** | Universidad Internacional del Ecuador |
 | **Fecha** | 13 de diciembre de 2026 |
 | **Lenguaje** | Python 3.9 o superior (no necesita instalar ninguna librería) |
 
@@ -88,6 +91,7 @@ python -m unittest discover
     ├── 02_unidades_y_codigo.md  Dónde se aplica cada unidad en el código
     ├── 03_guion_video.md      Guion del video demostrativo
     ├── diagramas/             Casos de uso, flujos, arquitectura, clases, secuencia
+    ├── raptor/                Diagramas de flujo editables en RAPTOR (.rap)
     ├── documento_proyecto.docx  Documento del proyecto
     └── presentacion_proyecto.pptx  Presentación final
 ```
@@ -97,6 +101,8 @@ python -m unittest discover
 Los diagramas están en [`docs/diagramas`](docs/diagramas/README.md) y GitHub los dibuja directamente:
 
 - Casos de uso · Flujo del menú · Flujo de registro · Flujo del índice y semáforo · Flujo del análisis grupal · **Arquitectura por capas** · Clases · Secuencia
+
+Los diagramas de flujo también están hechos en **RAPTOR** (archivos `.rap` editables y ejecutables) en [`docs/raptor`](docs/raptor/README.md).
 
 ```mermaid
 flowchart TB
@@ -121,7 +127,7 @@ flowchart TB
 | Unidad | Contenido aplicado | Dónde verlo |
 |---|---|---|
 | 1 | Diagramas de funcionalidad y arquitectura de software | [`docs/diagramas`](docs/diagramas/README.md) |
-| 2 | Diagramas de flujo, GitHub y configuración del entorno | Diagramas de flujo, historial de commits, este repositorio |
+| 2 | Diagramas de flujo, GitHub y configuración del entorno | [Diagramas de flujo](docs/diagramas/README.md), [archivos RAPTOR](docs/raptor/README.md), historial de commits, este repositorio |
 | 3 | Estructuras lógicas (`if/elif/else`) y repetitivas (`for`, `while`), con comentarios | [`servicios.py`](bienestar_digital/servicios.py), [`interfaz_cli.py`](bienestar_digital/interfaz_cli.py) |
 | 4 | Programación funcional: funciones puras, `map`, `filter`, `reduce`, `lambda`, composición, clausuras, recursión | [`analisis.py`](bienestar_digital/analisis.py), [`grupal.py`](bienestar_digital/grupal.py) |
 
@@ -140,4 +146,4 @@ El proyecto se centra en un aspecto concreto y medible: **el equilibrio entre el
 
 ## Tecnologías y herramientas
 
-Python (biblioteca estándar), `unittest`, Git y GitHub, Mermaid (diagramas).
+Python (biblioteca estándar), `unittest`, Git y GitHub, Mermaid y RAPTOR (diagramas de flujo).

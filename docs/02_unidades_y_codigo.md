@@ -15,7 +15,7 @@ Esta guía ayuda a evidenciar que el proyecto integra los contenidos de las cuat
 
 | Concepto | Evidencia |
 |---|---|
-| Diagramas de flujo de las funcionalidades | [`02`](diagramas/02_flujo_menu_principal.png), [`03a`](diagramas/03a_flujo_registro_preparacion.png), [`03b`](diagramas/03b_flujo_registro_ciclo.png), [`04a`](diagramas/04a_flujo_indice.png), [`04b`](diagramas/04b_flujo_semaforo.png), [`05`](diagramas/05_flujo_analisis_grupal.png) |
+| Diagramas de flujo de las funcionalidades | [`02`](diagramas/02_flujo_menu_principal.png), [`03a`](diagramas/03a_flujo_registro_preparacion.png), [`03b`](diagramas/03b_flujo_registro_ciclo.png), [`04a`](diagramas/04a_flujo_indice.png), [`04b`](diagramas/04b_flujo_semaforo.png), [`05`](diagramas/05_flujo_analisis_grupal.png). Versión editable y ejecutable en RAPTOR: [`docs/raptor`](raptor/README.md) |
 | Control de versiones con GitHub | Este repositorio y su historial de commits |
 | Entorno de desarrollo | `requirements.txt`, `.gitignore`, ejecución con `python main.py`, pruebas con `python -m unittest discover` |
 

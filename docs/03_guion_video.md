@@ -12,7 +12,7 @@
 
 | Min | Qué se ve en pantalla | Qué decir |
 |---|---|---|
-| 0:00 | Portada de la presentación | «Somos [integrantes]. Presentamos *Bienestar Digital*, un sistema que ayuda a equilibrar el uso de la tecnología.» |
+| 0:00 | Portada de la presentación | «Soy Pablo Benavides, de la asignatura Lógica de Programación. Presentamos *Bienestar Digital*, un sistema que ayuda a equilibrar el uso de la tecnología.» |
 | 0:30 | Diapositiva del problema | «Las personas no saben cuánto ni cuándo usan la tecnología. El primer paso para equilibrarla es medirla.» |
 | 1:00 | Diagrama de arquitectura | «El sistema tiene cinco capas. El núcleo funcional no toca archivos, por eso es fácil de probar.» |
 | 1:30 | Terminal: `python main.py` | «Este es el menú principal.» Opción **9**: leer en voz alta una idea del impacto de la tecnología. |
